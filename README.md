@@ -1,76 +1,78 @@
-# 🟩 MineWeb — Minecraft in Your Browser
+# 🟩 MineWeb
 
-A voxel-based sandbox game inspired by Minecraft, built entirely with **Three.js** and vanilla JavaScript. No build step needed — deploy anywhere that serves static files.
+A Minecraft-inspired voxel sandbox built with **React**, **Three.js**, and **Vite**. Playable in the browser, deployable on Vercel in 2 minutes.
 
-![MineWeb](https://img.shields.io/badge/Play-Online-4ade80?style=for-the-badge)
+## Features
 
-## 🎮 Features
-
-- **Procedural terrain** — Infinite world generated with Simplex noise (hills, valleys, beaches, water)
-- **Block types** — Grass, Dirt, Stone, Wood, Leaves, Sand, Water, Cobblestone, Planks
-- **Build & Break** — Left click to destroy, right click to place
-- **Trees** — Auto-generated across the landscape
-- **Physics** — Gravity, jumping, collision detection
-- **First-person controls** — Smooth mouse look + WASD/ZQSD movement
+- **Procedural world** — Infinite terrain with hills, caves, beaches, snowy mountains
+- **10+ block types** — Grass, dirt, stone, wood, leaves, sand, snow, cobblestone, planks, water
+- **Build & destroy** — Left click break, right click place
+- **Trees & caves** — Auto-generated landscape features
+- **Physics** — Gravity, jumping, collision, sprint
 - **Chunk system** — Dynamic loading/unloading for performance
-- **Fog** — Distance fog for atmosphere
-- **Hotbar** — 9 block slots, scroll or number keys to switch
+- **Clean architecture** — Modular engine + React UI
 
-## 🚀 Deploy on Vercel
+## Tech Stack
 
-1. **Fork/clone this repo**
-2. **Push to GitHub**
-3. **Connect to Vercel:**
-   - Go to [vercel.com](https://vercel.com)
-   - Import your GitHub repo
-   - Framework: **Other**
-   - Output directory: `public`
-   - Click **Deploy**
+- **Vite** — Build tool, HMR, zero-config
+- **React 18** — UI layer (title screen, HUD, pause menu)
+- **Three.js** — 3D rendering engine
+- **Simplex Noise** — Procedural terrain generation
 
-That's it! Your game is live.
-
-## 🖥️ Run Locally
+## Quick Start
 
 ```bash
-# Just serve the public folder
-npx serve public
-
-# Or with Python
-cd public && python3 -m http.server 8000
+git clone https://github.com/YOUR-USER/mineweb.git
+cd mineweb
+npm install
+npm run dev
 ```
 
-Open `http://localhost:3000` (or `8000`).
+Open `http://localhost:5173`
 
-## 🎯 Controls
+## Deploy on Vercel
+
+1. Push to GitHub
+2. Go to [vercel.com](https://vercel.com) → Import repo
+3. It auto-detects Vite — click **Deploy**
+4. Done. Share the link.
+
+## Controls
 
 | Action | Key |
 |--------|-----|
 | Move | `WASD` / `ZQSD` |
 | Jump | `Space` |
-| Sprint | `Left Shift` |
+| Sprint | `Shift` |
 | Break block | `Left Click` |
 | Place block | `Right Click` |
-| Select block | `1-9` or `Scroll` |
+| Select block | `1-9` / `Scroll` |
 | Pause | `Escape` |
 
-## 📁 Project Structure
+## Project Structure
 
 ```
-minecraft-web/
-├── public/
-│   └── index.html    ← The entire game (single file!)
-├── vercel.json       ← Vercel config
+mineweb/
+├── index.html
 ├── package.json
-└── README.md
+├── vite.config.js
+├── vercel.json
+├── src/
+│   ├── main.jsx              # Entry point
+│   ├── App.jsx               # Root component + game lifecycle
+│   ├── styles.css             # All styles
+│   ├── engine/
+│   │   ├── GameEngine.js      # Core engine (scene, loop, events)
+│   │   ├── World.js           # Terrain, chunks, meshing
+│   │   ├── Player.js          # Movement, physics, raycasting
+│   │   ├── blocks.js          # Block type registry
+│   │   └── noise.js           # Simplex noise
+│   └── ui/
+│       ├── TitleScreen.jsx    # Start screen
+│       ├── HUD.jsx            # Hotbar + debug info
+│       └── PauseScreen.jsx    # Pause overlay
 ```
 
-## 🛠️ Tech Stack
+## License
 
-- **Three.js** (r128) — 3D rendering via CDN
-- **Simplex Noise** — Procedural terrain generation
-- **Vanilla JS** — Zero build tools, zero dependencies
-- **HTML5 Pointer Lock API** — FPS mouse controls
-
-## 📝 License
-
-MIT — Do whatever you want with it!
+MIT
