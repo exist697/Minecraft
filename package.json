@@ -1,0 +1,11 @@
+{
+  "name": "minecraft-web",
+  "version": "1.0.0",
+  "description": "A Minecraft-like voxel game built with Three.js — playable in the browser",
+  "scripts": {
+    "dev": "npx serve public",
+    "build": "echo 'Static site — no build needed'"
+  },
+  "keywords": ["minecraft", "voxel", "threejs", "game"],
+  "license": "MIT"
+}
